@@ -1,0 +1,1 @@
+{ "device": "NL-MB-007", "platform": "macos", "facts": { "storageRequireEncryption": true, "firewallEnabled": false, "firewallEnableStealthMode": false, "systemIntegrityProtectionEnabled": true, "osMinimumVersion": "15.6" } }

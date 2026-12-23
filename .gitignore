@@ -1,0 +1,4 @@
+# Real device results and reports stay private
+results/
+out/
+testResults.xml

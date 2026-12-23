@@ -1,0 +1,22 @@
+{
+  "gracePeriodHours": 72,
+  "controls": [
+    { "platform": "windows", "setting": "bitLockerEnabled", "value": true, "iso": "A.8.24", "title": "Disk encryption (BitLocker)", "intune": true, "local": true },
+    { "platform": "windows", "setting": "secureBootEnabled", "value": true, "iso": "A.8.9", "title": "Secure Boot", "intune": true, "local": true },
+    { "platform": "windows", "setting": "osMinimumVersion", "value": "10.0.26100", "iso": "A.8.8", "title": "Supported OS version", "intune": true, "local": true },
+    { "platform": "windows", "setting": "passwordRequired", "value": true, "iso": "A.5.17", "title": "Password required", "intune": true, "local": false },
+    { "platform": "windows", "setting": "passwordMinimumLength", "value": 12, "iso": "A.5.17", "title": "Minimum password length", "intune": true, "local": false },
+    { "platform": "windows", "setting": "passwordMinutesOfInactivityBeforeLock", "value": 15, "iso": "A.7.7", "title": "Screen lock after inactivity (minutes)", "intune": true, "local": true },
+    { "platform": "windows", "setting": "firewallEnabled", "value": true, "iso": "A.8.20", "title": "Firewall on for all profiles", "intune": false, "local": true },
+    { "platform": "windows", "setting": "antivirusEnabled", "value": true, "iso": "A.8.7", "title": "Antivirus real-time protection", "intune": false, "local": true },
+
+    { "platform": "macos", "setting": "storageRequireEncryption", "value": true, "iso": "A.8.24", "title": "Disk encryption (FileVault)", "intune": true, "local": true },
+    { "platform": "macos", "setting": "firewallEnabled", "value": true, "iso": "A.8.20", "title": "Application firewall", "intune": true, "local": true },
+    { "platform": "macos", "setting": "firewallEnableStealthMode", "value": true, "iso": "A.8.20", "title": "Firewall stealth mode", "intune": true, "local": true },
+    { "platform": "macos", "setting": "systemIntegrityProtectionEnabled", "value": true, "iso": "A.8.9", "title": "System Integrity Protection", "intune": true, "local": true },
+    { "platform": "macos", "setting": "osMinimumVersion", "value": "15.0", "iso": "A.8.8", "title": "Supported OS version", "intune": true, "local": true },
+    { "platform": "macos", "setting": "passwordRequired", "value": true, "iso": "A.5.17", "title": "Password required", "intune": true, "local": false },
+    { "platform": "macos", "setting": "passwordMinimumLength", "value": 12, "iso": "A.5.17", "title": "Minimum password length", "intune": true, "local": false },
+    { "platform": "macos", "setting": "passwordMinutesOfInactivityBeforeLock", "value": 15, "iso": "A.7.7", "title": "Screen lock after inactivity (minutes)", "intune": true, "local": false }
+  ]
+}

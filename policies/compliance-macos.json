@@ -1,0 +1,24 @@
+{
+    "@odata.type":  "#microsoft.graph.macOSCompliancePolicy",
+    "displayName":  "Baseline - macos",
+    "description":  "Generated from config/baseline.json",
+    "storageRequireEncryption":  true,
+    "firewallEnabled":  true,
+    "firewallEnableStealthMode":  true,
+    "systemIntegrityProtectionEnabled":  true,
+    "osMinimumVersion":  "15.0",
+    "passwordRequired":  true,
+    "passwordMinimumLength":  12,
+    "passwordMinutesOfInactivityBeforeLock":  15,
+    "scheduledActionsForRule":  [
+                                    {
+                                        "scheduledActionConfigurations":  [
+                                                                              {
+                                                                                  "actionType":  "block",
+                                                                                  "gracePeriodHours":  72
+                                                                              }
+                                                                          ],
+                                        "ruleName":  "PasswordRequired"
+                                    }
+                                ]
+}

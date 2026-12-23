@@ -1,0 +1,38 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v5
+      - name: Test
+        run: |
+          Set-PSRepository PSGallery -InstallationPolicy Trusted
+          Install-Module Pester -MinimumVersion 5.0 -Scope CurrentUser -Force -SkipPublisherCheck
+          Import-Module Pester -MinimumVersion 5.0
+          Invoke-Pester -Path tests -CI
+      - name: Sample report
+        run: .\Invoke-Baseline.ps1
+      - name: Check this runner
+        run: |
+          New-Item -ItemType Directory out\runner -Force | Out-Null
+          .\checks\Get-WindowsPosture.ps1 -Name ci-windows -OutFile out\runner\win.json
+          .\Invoke-Baseline.ps1 -Devices out\runner -Report out\runner.md
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check this runner
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory out/runner -Force | Out-Null
+          sh checks/get-macos-posture.sh ci-macos | Set-Content out/runner/mac.json
+          ./Invoke-Baseline.ps1 -Devices out/runner -Report out/runner.md

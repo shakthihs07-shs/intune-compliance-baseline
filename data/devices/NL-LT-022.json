@@ -1,0 +1,1 @@
+{ "device": "NL-LT-022", "platform": "windows", "facts": { "bitLockerEnabled": null, "secureBootEnabled": true, "osMinimumVersion": "10.0.22621", "passwordMinutesOfInactivityBeforeLock": 0, "firewallEnabled": true, "antivirusEnabled": true } }

@@ -1,0 +1,22 @@
+{
+    "@odata.type":  "#microsoft.graph.windows10CompliancePolicy",
+    "displayName":  "Baseline - windows",
+    "description":  "Generated from config/baseline.json",
+    "bitLockerEnabled":  true,
+    "secureBootEnabled":  true,
+    "osMinimumVersion":  "10.0.26100",
+    "passwordRequired":  true,
+    "passwordMinimumLength":  12,
+    "passwordMinutesOfInactivityBeforeLock":  15,
+    "scheduledActionsForRule":  [
+                                    {
+                                        "scheduledActionConfigurations":  [
+                                                                              {
+                                                                                  "actionType":  "block",
+                                                                                  "gracePeriodHours":  72
+                                                                              }
+                                                                          ],
+                                        "ruleName":  "PasswordRequired"
+                                    }
+                                ]
+}

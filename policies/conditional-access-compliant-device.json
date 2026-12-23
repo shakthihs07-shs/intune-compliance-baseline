@@ -1,0 +1,11 @@
+{
+  "displayName": "Require compliant device (report-only)",
+  "state": "enabledForReportingButNotEnforced",
+  "conditions": {
+    "users": { "includeUsers": ["All"], "excludeUsers": [] },
+    "applications": { "includeApplications": ["All"] },
+    "platforms": { "includePlatforms": ["windows", "macOS"] },
+    "clientAppTypes": ["all"]
+  },
+  "grantControls": { "operator": "OR", "builtInControls": ["compliantDevice"] }
+}
