@@ -15,7 +15,7 @@ A [Conditional Access policy](policies/conditional-access-compliant-device.json)
 | Pester tests (18) | Run, passing |
 | Report from fictional sample devices | Run |
 | Windows check script | Run on one real Windows 11 laptop, without administrator rights |
-| macOS check script | Syntax checked only, **not run on a Mac** |
+| macOS check script | Run in CI on a GitHub-hosted macOS runner, where it read all five values. Not tried on a user's Mac |
 | Policies imported into Intune, `-Deploy`, Conditional Access upload | **Not verified**: no tenant |
 
 ## Try it (no tenant needed)
