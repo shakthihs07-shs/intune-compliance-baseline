@@ -1,5 +1,13 @@
 # Device compliance baseline for Windows and macOS
 
+[![CI](https://github.com/shakthihs07-shs/intune-compliance-baseline/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shakthihs07-shs/intune-compliance-baseline/actions/workflows/ci.yml)
+
+**[Sample gap report](docs/sample-report.md)** · **[Portfolio](https://shakthihs07-shs.github.io/)**
+
+<img src="docs/preview.png" alt="Sample compliance result: 1 of 3 devices passes every check" width="560">
+
+*Summary of real output from the tool, on fictional sample data.*
+
 One file, [`config/baseline.json`](config/baseline.json), says what a compliant laptop looks like and which ISO/IEC 27001:2022 Annex A control each rule supports. From it this project builds:
 
 - Intune compliance policies for [Windows](policies/compliance-windows.json) and [macOS](policies/compliance-macos.json) (Microsoft Graph format)
