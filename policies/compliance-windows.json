@@ -4,7 +4,7 @@
     "description":  "Generated from config/baseline.json",
     "bitLockerEnabled":  true,
     "secureBootEnabled":  true,
-    "osMinimumVersion":  "10.0.26100",
+    "osMinimumVersion":  "10.0.26200",
     "passwordRequired":  true,
     "passwordMinimumLength":  12,
     "passwordMinutesOfInactivityBeforeLock":  15,

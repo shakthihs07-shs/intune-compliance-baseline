@@ -6,9 +6,11 @@
 param(
     [string]$Devices,
     [string]$Report,
-    [switch]$Deploy
+    [switch]$Deploy,
+    [string]$TenantId
 )
 $ErrorActionPreference = 'Stop'
+if ($Deploy -and -not $TenantId) { throw '-Deploy needs -TenantId (or its domain), so the policies cannot land in the wrong tenant.' }
 # Not in param(): $PSScriptRoot is empty there when Windows PowerShell 5.1 starts a script with -File.
 if (-not $Devices) { $Devices = Join-Path $PSScriptRoot 'data\devices' }
 if (-not $Report) { $Report = Join-Path $PSScriptRoot 'out\report.md' }
@@ -33,9 +35,6 @@ $text
 if ($Deploy) {
     # Creates the two policies, unassigned: no device is affected until you assign them in Intune.
     Import-Module Microsoft.Graph.Authentication
-    Connect-MgGraph -Scopes 'DeviceManagementConfiguration.ReadWrite.All' -NoWelcome
-    foreach ($json in $policies) {
-        $r = Invoke-MgGraphRequest -Method POST -Uri 'https://graph.microsoft.com/v1.0/deviceManagement/deviceCompliancePolicies' -Body $json -ContentType 'application/json'
-        "Created $($r.displayName) ($($r.id))"
-    }
+    Connect-MgGraph -TenantId $TenantId -Scopes 'DeviceManagementConfiguration.ReadWrite.All' -NoWelcome
+    foreach ($json in $policies) { Publish-CompliancePolicy $json }
 }

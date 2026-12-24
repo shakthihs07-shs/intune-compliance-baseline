@@ -19,6 +19,8 @@ jobs:
           Install-Module Pester -MinimumVersion 5.0 -Scope CurrentUser -Force -SkipPublisherCheck
           Import-Module Pester -MinimumVersion 5.0
           Invoke-Pester -Path tests -CI
+      - name: Policies match the Microsoft Graph definitions
+        run: python tests/check_graph_schema.py
       - name: Sample report
         run: .\Invoke-Baseline.ps1
       - name: Check this runner

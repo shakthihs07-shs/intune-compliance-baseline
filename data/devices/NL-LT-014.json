@@ -1,1 +1,1 @@
-{ "device": "NL-LT-014", "platform": "windows", "facts": { "bitLockerEnabled": true, "secureBootEnabled": true, "osMinimumVersion": "10.0.26100", "passwordMinutesOfInactivityBeforeLock": 10, "firewallEnabled": true, "antivirusEnabled": true } }
+{ "device": "NL-LT-014", "platform": "windows", "facts": { "bitLockerEnabled": true, "secureBootEnabled": true, "osMinimumVersion": "10.0.26200", "passwordMinutesOfInactivityBeforeLock": 10, "firewallEnabled": true, "antivirusEnabled": true } }

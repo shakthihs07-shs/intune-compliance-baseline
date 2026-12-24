@@ -79,4 +79,23 @@ function New-ComplianceReport($Results) {
     $lines
 }
 
-Export-ModuleMember -Function New-CompliancePolicy, Test-Control, Get-DeviceResult, New-ComplianceReport
+# Creates the policy unless one with that name exists, then reads it back and compares every setting.
+function Publish-CompliancePolicy([string]$Json) {
+    $uri = 'https://graph.microsoft.com/v1.0/deviceManagement/deviceCompliancePolicies'
+    $want = $Json | ConvertFrom-Json
+    $next = $uri
+    while ($next) {
+        $page = Invoke-MgGraphRequest -Method GET -Uri $next
+        if (@($page.value | Where-Object { $_.displayName -eq $want.displayName })) { return "Skipped $($want.displayName): it already exists" }
+        $next = $page.'@odata.nextLink'
+    }
+    $id = (Invoke-MgGraphRequest -Method POST -Uri $uri -Body $Json -ContentType 'application/json').id
+    $have = Invoke-MgGraphRequest -Method GET -Uri "$uri/$id"
+    $wrong = foreach ($p in $want.PSObject.Properties | Where-Object Name -ne 'scheduledActionsForRule') {
+        if ($have.($p.Name) -ne $p.Value) { $p.Name }
+    }
+    if ($wrong) { throw "Intune stored $($want.displayName) ($id) with different values for: $($wrong -join ', ')" }
+    "Created $($want.displayName) ($id), unassigned; stored settings match"
+}
+
+Export-ModuleMember -Function Publish-CompliancePolicy, New-CompliancePolicy, Test-Control, Get-DeviceResult, New-ComplianceReport
